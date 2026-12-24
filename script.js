@@ -186,6 +186,11 @@ function simulateFault() {
 
 // Einzelnen Parkplatz steuern
 function changeSpace(index) {
+        if (parking[index] === "free") {
+        animateGate("entry-gate");
+    } else if (parking[index] === "occupied") {
+        animateGate("exit-gate");
+    }
     if (parking[index] === "fault") {
         parking[index] = "free";
 
